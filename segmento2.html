@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b83b08">
+  <title>Comparador de cuotas | BETPLAY</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="odds">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand-row">
+        <span class="brand"><span class="brand-mark" data-icon="trophy" aria-hidden="true"></span>BETPLAY</span>
+        <details class="audience-picker">
+          <summary aria-label="Cambiar de perfil">
+            <span data-icon="user" aria-hidden="true"></span>
+            <span class="profile-label">Cambiar de perfil</span>
+            <span data-icon="down" aria-hidden="true"></span>
+          </summary>
+          <nav class="audience-panel" aria-label="Perfiles de BETPLAY">
+            <a href="index.html">Consulta de información deportiva</a>
+            <a href="segmento2.html" aria-current="page">Revisión y comparación de cuotas</a>
+            <a href="segmento3.html">Apostadores con experiencia</a>
+          </nav>
+        </details>
+      </div>
+      <p class="audience">Usuarios que revisan cuotas y comparan alternativas</p>
+      <h1>Compara cuotas y decide con datos</h1>
+    </div>
+  </header>
+
+  <main class="wrap workspace" id="contenido" tabindex="-1">
+    <section id="comparador" aria-labelledby="odds-title">
+      <div class="section-head">
+        <h2 id="odds-title">Comparador de cuotas</h2>
+        <span class="muted" id="odds-updated" role="status">Actualizado ahora</span>
+      </div>
+
+      <div class="grid-two filter-form">
+        <label>Evento
+          <select id="odds-match"></select>
+        </label>
+        <label>Mercado
+          <select id="odds-market">
+            <option value="1x2">1X2 · Resultado final</option>
+            <option value="over">Más / Menos 2.5 goles</option>
+            <option value="btts">Ambos equipos anotan</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions odds-toolbar">
+        <button class="button soft" id="simulate-odds" type="button"><span data-icon="refresh" aria-hidden="true"></span>Actualizar variaciones</button>
+        <button class="text-button push" id="odds-history-btn" type="button">Ver historial <span aria-hidden="true">›</span></button>
+      </div>
+      <p class="sr-only" id="odds-status" role="status"></p>
+
+      <div class="comparison">
+        <table>
+          <caption class="sr-only">Comparación de cuotas y variaciones entre alternativas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Alternativa</th>
+              <th scope="col">Anterior</th>
+              <th scope="col">Actual</th>
+              <th scope="col">Cambio</th>
+            </tr>
+          </thead>
+          <tbody id="odds-table-body"></tbody>
+        </table>
+      </div>
+
+      <aside class="assistant-card comparison-ai" aria-labelledby="odds-ai-title">
+        <div class="ai-line">
+          <span data-icon="spark" aria-hidden="true"></span>
+          <h3 id="odds-ai-title" aria-live="polite">IA · Valor destacado</h3>
+          <span class="simulation">Simulación</span>
+        </div>
+        <p class="muted" id="odds-ai-message"></p>
+        <div class="actions">
+          <button class="text-button" id="odds-ai-why" type="button">¿Por qué? <span aria-hidden="true">›</span></button>
+          <button class="text-button" id="odds-ai-hide" type="button">Ocultar</button>
+          <button class="text-button push" id="odds-ai-criteria" type="button">Cambiar criterio <span aria-hidden="true">›</span></button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="chatbot" aria-labelledby="chatbot-title">
+      <div class="section-head">
+        <h2 id="chatbot-title">Chatbot estadístico</h2>
+        <button class="text-button" id="chat-clear" type="button">Limpiar chat</button>
+      </div>
+      <div class="panel chat-panel">
+        <div class="ai-line chat-header">
+          <span data-icon="chat" aria-hidden="true"></span>
+          <h3>IA · Consulta y compara estadísticas</h3>
+          <span class="simulation">Simulación</span>
+        </div>
+        <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversación del chatbot deportivo"></div>
+        <div class="chips chat-suggestions" id="chat-suggestions" aria-label="Consultas sugeridas">
+          <button type="button" class="chip" data-prompt="Comparar Alianza vs Universitario">Alianza vs Universitario</button>
+          <button type="button" class="chip" data-prompt="Estadísticas de Real Madrid vs Barcelona">Madrid vs Barcelona</button>
+          <button type="button" class="chip" data-prompt="¿Qué cuota tiene mejor valor?">Mejor valor de cuota</button>
+          <button type="button" class="chip" data-prompt="Comparar Lakers vs Celtics">Lakers vs Celtics</button>
+        </div>
+        <form id="chat-form" class="search-field chat-form">
+          <label class="sr-only" for="chat-input">Escribe tu consulta deportiva</label>
+          <input id="chat-input" name="query" placeholder="Pregunta por un partido, racha o cuota…" autocomplete="off" maxlength="120">
+          <button class="button primary chat-send" type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <button class="floating-glossary-btn" id="glossary-fab" type="button" aria-expanded="false" aria-controls="glossary-drawer">
+    <span data-icon="book" aria-hidden="true"></span>
+    <span>Glosario</span>
+  </button>
+
+  <aside class="glossary-drawer" id="glossary-drawer" aria-labelledby="glossary-drawer-title" hidden>
+    <div class="line-between drawer-head">
+      <h2 id="glossary-drawer-title">Glosario de cuotas y apuestas</h2>
+      <button class="icon-button" id="glossary-close" type="button" aria-label="Cerrar glosario">
+        <span data-icon="close" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="search-field compact">
+      <span data-icon="search" aria-hidden="true"></span>
+      <label class="sr-only" for="glossary-search">Buscar término</label>
+      <input id="glossary-search" type="search" placeholder="Buscar término (ej. hándicap, cuota)…" autocomplete="off">
+    </div>
+    <div class="chips glossary-cats" id="glossary-cats" role="group" aria-label="Filtrar glosario por tema"></div>
+    <p class="sr-only" id="glossary-status" role="status"></p>
+    <div class="drawer-body" id="glossary-terms"></div>
+  </aside>
+
+  <nav class="section-nav" aria-label="Secciones de esta página">
+    <div class="wrap nav-items">
+      <a href="#comparador" aria-current="location"><span class="nav-icon" data-icon="compare" aria-hidden="true"></span>Comparador</a>
+      <a href="#chatbot"><span class="nav-icon" data-icon="chat" aria-hidden="true"></span>Chatbot IA</a>
+      <button type="button" class="nav-action" id="nav-glossary-btn"><span class="nav-icon" data-icon="book" aria-hidden="true"></span>Glosario</button>
+    </div>
+  </nav>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <form method="dialog"><button class="icon-button" aria-label="Cerrar" autofocus><span data-icon="close" aria-hidden="true"></span></button></form>
+    </div>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b83b08">
+  <title>Información deportiva | BETPLAY</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="info">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand-row">
+        <span class="brand"><span class="brand-mark" data-icon="trophy" aria-hidden="true"></span>BETPLAY</span>
+        <details class="audience-picker">
+          <summary aria-label="Cambiar de perfil">
+            <span data-icon="user" aria-hidden="true"></span>
+            <span class="profile-label">Cambiar de perfil</span>
+            <span data-icon="down" aria-hidden="true"></span>
+          </summary>
+          <nav class="audience-panel" aria-label="Perfiles de BETPLAY">
+            <a href="index.html" aria-current="page">Consulta de información deportiva</a>
+            <a href="segmento2.html">Revisión y comparación de cuotas</a>
+            <a href="segmento3.html">Apostadores con experiencia</a>
+          </nav>
+        </details>
+      </div>
+      <p class="audience">Usuarios que consultan información deportiva</p>
+      <h1>Eventos y estadísticas al instante</h1>
+    </div>
+  </header>
+
+  <main class="wrap workspace" id="contenido" tabindex="-1">
+    <section id="destacados" aria-labelledby="featured-title" aria-roledescription="carrusel">
+      <div class="section-head">
+        <h2 id="featured-title">Eventos destacados</h2>
+        <div class="carousel-controls">
+          <span class="muted" id="carousel-counter" aria-live="polite">1 / 4</span>
+          <button class="icon-button" id="carousel-prev" type="button" aria-label="Evento anterior">
+            <span data-icon="left" aria-hidden="true"></span>
+          </button>
+          <button class="icon-button" id="carousel-next" type="button" aria-label="Evento siguiente">
+            <span data-icon="right" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div id="carousel-track" class="carousel-stage"></div>
+      <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Seleccionar evento destacado"></div>
+      <p class="sr-only" id="carousel-status" role="status"></p>
+    </section>
+
+    <section id="estadisticas" aria-labelledby="stats-title">
+      <div class="section-head">
+        <h2 id="stats-title">Estadísticas del partido</h2>
+        <span class="badge-live" id="stats-badge">En foco</span>
+      </div>
+      <div class="panel stats-panel" id="stats-panel" tabindex="-1">
+        <div class="line-between">
+          <div>
+            <h3 id="stats-match-title">Selecciona un partido</h3>
+            <p class="muted" id="stats-match-meta"></p>
+          </div>
+          <span class="score-pill" id="stats-score"></span>
+        </div>
+        <div class="stat-bars" id="stats-bars"></div>
+        <div class="actions stats-actions">
+          <button class="button secondary" id="stats-toggle-extra" type="button" aria-expanded="false" aria-controls="stats-extra">Desplegar más datos</button>
+          <button class="text-button push" id="stats-modal-btn" type="button">Ficha completa <span aria-hidden="true">›</span></button>
+        </div>
+        <div class="extra-stats" id="stats-extra" hidden></div>
+        <p class="sr-only" id="stats-status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="categorias" aria-labelledby="categories-title">
+      <div class="section-head">
+        <h2 id="categories-title">Categorías deportivas</h2>
+        <span class="muted" id="category-count" role="status"></span>
+      </div>
+      <div class="chips category-tabs" id="category-tabs" role="group" aria-label="Filtrar por categoría deportiva"></div>
+      <div class="result-list" id="category-list"></div>
+
+      <aside class="assistant-card info-ai" aria-labelledby="info-ai-title">
+        <div class="ai-line">
+          <span data-icon="spark" aria-hidden="true"></span>
+          <h3 id="info-ai-title">IA · Radar deportivo</h3>
+          <span class="simulation">Simulación</span>
+        </div>
+        <div id="info-ai-message" aria-live="polite"></div>
+        <div class="actions">
+          <button class="button primary" id="info-ai-accept" type="button">Focalizar estadísticas</button>
+          <button class="button secondary" id="info-ai-dismiss" type="button">Descartar</button>
+          <button class="text-button push" id="info-ai-prefs" type="button">Preferencias <span aria-hidden="true">›</span></button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <nav class="section-nav" aria-label="Secciones de esta página">
+    <div class="wrap nav-items">
+      <a href="#destacados" aria-current="location"><span class="nav-icon" data-icon="trophy" aria-hidden="true"></span>Destacados</a>
+      <a href="#estadisticas"><span class="nav-icon" data-icon="chart" aria-hidden="true"></span>Estadísticas</a>
+      <a href="#categorias"><span class="nav-icon" data-icon="grid" aria-hidden="true"></span>Categorías</a>
+    </div>
+  </nav>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <form method="dialog"><button class="icon-button" aria-label="Cerrar" autofocus><span data-icon="close" aria-hidden="true"></span></button></form>
+    </div>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>

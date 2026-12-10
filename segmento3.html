@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b83b08">
+  <title>Apuesta rápida y favoritos | BETPLAY</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="frequent">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand-row">
+        <span class="brand"><span class="brand-mark" data-icon="trophy" aria-hidden="true"></span>BETPLAY</span>
+        <div class="header-tools">
+          <div class="balance-pill" aria-label="Saldo disponible">
+            <span class="balance-label">Saldo</span>
+            <strong id="balance-value" aria-live="polite">S/ 1,250.00</strong>
+            <button type="button" class="balance-btn" id="toggle-balance" aria-label="Ocultar saldo" aria-pressed="false">
+              <span data-icon="eye" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="balance-topup" id="topup-btn" aria-label="Recargar saldo">+ Recargar</button>
+          </div>
+          <details class="audience-picker">
+            <summary aria-label="Cambiar de perfil">
+              <span data-icon="user" aria-hidden="true"></span>
+              <span class="profile-label">Perfil</span>
+              <span data-icon="down" aria-hidden="true"></span>
+            </summary>
+            <nav class="audience-panel" aria-label="Perfiles de BETPLAY">
+              <a href="index.html">Consulta de información deportiva</a>
+              <a href="segmento2.html">Revisión y comparación de cuotas</a>
+              <a href="segmento3.html" aria-current="page">Apostadores con experiencia</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+      <p class="sr-only" id="balance-status" role="status"></p>
+      <p class="audience">Usuarios con experiencia y apuestas frecuentes</p>
+      <h1>Boleto rápido y control total</h1>
+    </div>
+  </header>
+
+  <main class="wrap workspace" id="contenido" tabindex="-1">
+    <section id="apuesta" aria-labelledby="bet-title">
+      <div class="section-head">
+        <h2 id="bet-title">Confirmación de apuesta y pago</h2>
+        <span class="metric" id="bet-odd-display">Cuota 2.15</span>
+      </div>
+
+      <form id="bet-form" class="panel" novalidate>
+        <div class="grid-two">
+          <label>Evento deportivo
+            <select id="bet-event" name="event"></select>
+          </label>
+          <label>Selección
+            <select id="bet-market" name="market"></select>
+          </label>
+        </div>
+
+        <label class="stake-label">Monto a apostar (S/)
+          <input id="bet-stake" name="stake" type="number" min="5" step="5" value="50" inputmode="decimal" required aria-describedby="bet-error">
+        </label>
+
+        <div class="chips quick-stakes" id="quick-stakes" role="group" aria-label="Montos rápidos">
+          <button type="button" class="chip" data-stake="20">S/ 20</button>
+          <button type="button" class="chip" data-stake="50">S/ 50</button>
+          <button type="button" class="chip" data-stake="100">S/ 100</button>
+          <button type="button" class="chip" data-stake="250">S/ 250</button>
+        </div>
+
+        <div class="payout-box">
+          <span class="muted">Retorno potencial estimado</span>
+          <strong id="bet-payout-display">S/ 107.50</strong>
+        </div>
+
+        <p class="feedback error" id="bet-error" role="status"></p>
+        <button class="button primary full" id="bet-submit" type="submit">Confirmar y pagar apuesta</button>
+      </form>
+
+      <div class="panel payment-stage" id="payment-stage" hidden aria-live="polite"></div>
+
+      <aside class="assistant-card comparison-ai" aria-labelledby="bet-ai-title">
+        <div class="ai-line">
+          <span data-icon="spark" aria-hidden="true"></span>
+          <h3 id="bet-ai-title">IA · Control de bankroll</h3>
+          <span class="simulation">Simulación</span>
+        </div>
+        <p class="muted" id="bet-ai-message"></p>
+        <div class="actions">
+          <button class="button secondary" id="bet-ai-adjust" type="button">Ajustar al 5%</button>
+          <button class="text-button" id="bet-ai-why" type="button">Ver cálculo <span aria-hidden="true">›</span></button>
+          <button class="text-button push" id="bet-ai-limit" type="button">Límite <span aria-hidden="true">›</span></button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="favoritos" aria-labelledby="fav-title">
+      <div class="section-head">
+        <h2 id="fav-title">Recordatorios de favoritos</h2>
+        <button class="button soft" id="new-fav-reminder" type="button"><span aria-hidden="true">+</span> Nuevo</button>
+      </div>
+      <div class="panel">
+        <div class="line-between reminder-bar">
+          <div class="segmented" role="group" aria-label="Vista de recordatorios">
+            <button class="button" type="button" id="fav-list-view" aria-pressed="true">Lista</button>
+            <button class="button" type="button" id="fav-cal-view" aria-pressed="false">Calendario</button>
+          </div>
+          <span class="metric" id="fav-summary"></span>
+        </div>
+        <div id="fav-calendar" hidden></div>
+        <p id="fav-status" class="feedback" role="status"></p>
+        <div id="fav-list"></div>
+
+        <form id="fav-form" class="inline-form" novalidate hidden>
+          <label>Evento favorito
+            <select id="fav-event-select" name="event" required></select>
+          </label>
+          <p class="muted" id="fav-event-kickoff"></p>
+          <div class="grid-two">
+            <label>Fecha del recordatorio
+              <input id="fav-date" name="date" type="date" required aria-describedby="fav-event-kickoff fav-error">
+            </label>
+            <button class="button primary align-end" id="save-fav-reminder" type="submit">Guardar</button>
+          </div>
+          <p class="feedback error" id="fav-error" role="status"></p>
+          <button class="text-button" id="cancel-fav-reminder" type="button">Cancelar</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="historial" aria-labelledby="history-title">
+      <div class="section-head">
+        <h2 id="history-title">Pagos confirmados</h2>
+        <span class="muted" id="receipt-count" role="status"></span>
+      </div>
+      <div class="result-list" id="receipt-list"></div>
+    </section>
+  </main>
+
+  <nav class="section-nav" aria-label="Secciones de esta página">
+    <div class="wrap nav-items">
+      <a href="#apuesta" aria-current="location"><span class="nav-icon" data-icon="check" aria-hidden="true"></span>Apuesta</a>
+      <a href="#favoritos"><span class="nav-icon" data-icon="bell" aria-hidden="true"></span>Favoritos</a>
+      <a href="#historial"><span class="nav-icon" data-icon="receipt" aria-hidden="true"></span>Pagos</a>
+    </div>
+  </nav>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <form method="dialog"><button class="icon-button" aria-label="Cerrar" autofocus><span data-icon="close" aria-hidden="true"></span></button></form>
+    </div>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
